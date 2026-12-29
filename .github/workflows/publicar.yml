@@ -25,7 +25,7 @@ jobs:
             curl -sSL "$API?archivo=$f" | python3 -c "import sys,json,base64; d=json.load(sys.stdin); assert 'base64' in d, d; sys.stdout.buffer.write(base64.b64decode(d['base64']))" > "sitio/$f"
             echo "$f $(wc -c < sitio/$f) bytes"
           done
-          echo 'cuadres.vhmobil.com' > sitio/CNAME
+          echo 'portal.vhmobil.com' > sitio/CNAME
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
